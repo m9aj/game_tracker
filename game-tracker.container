@@ -1,0 +1,16 @@
+[Unit]
+Description=Steam Game Tracker
+After=systemd-networkd.service frontend-network.service
+
+[Container]
+Image=localhost/game-tracker:latest
+ContainerName=game-tracker
+Network=frontend.network
+Volume={DATA_DIR}/game-tracker:/app/data:Z
+Environment=TZ=America/Los_Angeles
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
